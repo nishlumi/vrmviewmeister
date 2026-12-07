@@ -14,8 +14,8 @@ export class appMainData {
         this.appinfo = {
             name: appName,
             description: appDesc,
-            version: "2.19.2",
-            revision: "20260516-01",
+            version: "2.20.0",
+            revision: "20261207-01",
             platform: `${Quasar.Platform.is.platform}(${Quasar.Platform.is.name})`
         };
         this.appconf = new VVAppConfig();

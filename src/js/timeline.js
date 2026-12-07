@@ -6,6 +6,7 @@ import { UnityCallbackFunctioner } from './model/callback.js';
 import { appDataTimeline } from './prop/apptimelinedata.js';
 import { appMainData } from './prop/appmaindata.js';
 import { VFileHelper } from '../../public/static/js/filehelper.js';
+import { appDataRibbon } from './prop/appribbondata.js';
 
 /*
     Specification
@@ -21,12 +22,15 @@ import { VFileHelper } from '../../public/static/js/filehelper.js';
  * @param {*} Quasar 
  * @param {appMainData} mainData 
  * @param {appDataTimeline} timelineData 
+ * @param {appDataRibbon} ribbonData
  * @param {UnityCallbackFunctioner} callback
  * @param {appModelOperator} modelOperator 
  * @param {*} timelineRef 
  * @returns 
  */
 export function defineTimeline(app,Quasar,mainData,ribbonData,timelineData,callback,modelOperator,timelineRef) {
+    const { t, locale  } = VueI18n.useI18n({ useScope: 'global' });
+    
     //---computed------------------------------------
     const chechAvatarThumbnail = Vue.computed(() => {
         /**
@@ -470,6 +474,23 @@ export function defineTimeline(app,Quasar,mainData,ribbonData,timelineData,callb
         ribbonData.elements.frame.current = index+1;
         modelOperator.select_keyframePosition(index);
     }
+    const frameheaderNumber_onrightclick = (item, index) => {
+        timelineData.elements.framenumberMenu = true;
+    }
+    const headmenu_playbegin_onclick = (item, index) => {
+        if (timelineData.states.currentcursor > ribbonData.elements.frame.playrange.end) {
+            appAlert(t("msg_error_playrange02"));
+            return;
+        }
+        ribbonData.elements.frame.playrange.begin = timelineData.states.currentcursor;
+    }
+    const headmenu_playend_onclick = (item, index) => {
+        if (timelineData.states.currentcursor < ribbonData.elements.frame.playrange.begin) {
+            appAlert(t("msg_error_playrange01"));
+            return;
+        }
+        ribbonData.elements.frame.playrange.end = timelineData.states.currentcursor;
+    }
     //---Instead of onSelectFrame event 
     const wa_frame_current = Vue.watch(() => timelineData.states.currentcursor, (newval) => {
         if (
@@ -898,7 +919,7 @@ export function defineTimeline(app,Quasar,mainData,ribbonData,timelineData,callb
             openProperty_onclick,panelToggleBtn_onclick,
             insertFrame_onclick, deleteFrame_onclick,OnChange_childKeyVal, addChildKey_onclick, deleteChildKey_onclick,
 
-            frameheaderNumber_onclick,
+            frameheaderNumber_onclick,frameheaderNumber_onrightclick, headmenu_playbegin_onclick, headmenu_playend_onclick,
             namebox_onclick,namebox_readonly_onclick,namebox_onrightclick,
             keyframebox_onclick,keyframebox_ondblclick,keyframebox_popuptip,
             wa_frame_current,wa_selectedTimeline,

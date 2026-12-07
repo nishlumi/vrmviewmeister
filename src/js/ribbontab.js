@@ -128,7 +128,8 @@ export function defineRibbonTab(app,Quasar,mainData,ribbonData,timelineData,mode
     const Sub_playframecommon = () => {
         var param = new AnimationParsingOptions();
         param.isExecuteForDOTween = 1;
-        param.index = 1;
+        param.index = ribbonData.elements.frame.playrange.begin;
+        param.endIndex = ribbonData.elements.frame.playrange.end;
         param.isCameraPreviewing = 1;
         param.isBuildDoTween = 1;
         param.isLoop = ribbonData.elements.frame.isloop ? 1 : 0;
@@ -1421,8 +1422,9 @@ export function defineRibbonTab(app,Quasar,mainData,ribbonData,timelineData,mode
             is_closepanel = true;
         }else if (ename == "playnormal") {
             Sub_playframecommon();
+            let param = `${ribbonData.elements.frame.playrange.begin},${ribbonData.elements.frame.playrange.end}`;
             AppQueue.add(new queueData(
-                {target:AppQueue.unity.ManageAnimation,method:'PauseAllTimeline'},
+                {target:AppQueue.unity.ManageAnimation,method:'PauseAllTimelineFromOuter',param:param},
                 "",QD_INOUT.toUNITY,
                 null
             ));
@@ -1477,6 +1479,8 @@ export function defineRibbonTab(app,Quasar,mainData,ribbonData,timelineData,mode
             modelOperator.select_keyframePosition(options.value);
         }else if (ename == "setmaxframe") {
             mainData.data.project.timelineFrameLength = parseFloat(options.value);
+            //--- set playrange.end also.
+            ribbonData.elements.frame.playrange.end = mainData.data.project.timelineFrameLength;
             AppQueue.add(new queueData(
                 {target:AppQueue.unity.ManageAnimation,method:'SetTimelineFrameLength',param:mainData.data.project.timelineFrameLength},
                 "",QD_INOUT.toUNITY,

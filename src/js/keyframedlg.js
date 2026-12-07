@@ -99,7 +99,7 @@ const template = `
                     <div class="col-12">
                         <q-input type="text" 
                             v-model="kfapp.elements.memo.text"
-                            :label="_T('memo')" filled
+                            :label="_T('memo')" filled dense
                             @update:model-value="memo_onchange"
                             :disable="kfapp.states.disable"
                         ></q-input>

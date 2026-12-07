@@ -28,14 +28,14 @@ url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSXC5rrt131DE6eu10ucTkS4a
 
 
 # local file path
-path = 'E:\\IshiiEiju\\documents\\downloads\\Translation-vrmviewer.tsv'
+path = 'E:\\eiju\\documents\\downloads\\Translation-vrmviewer.tsv'
 
 
 # output file directory
 outdir = [
-    #"D:\\cygwin64\\home\\IshiiEiju\\prog\\js\\quasar\\umd\\VRMViewMeister",
-    "D:\\cygwin64\\home\\IshiiEiju\\prog\\js\\quasar\\umd\\VRMViewMeister\\src\\locales",
-    "D:\\cygwin64\\home\IshiiEiju\\prog\\js\\quasar\\umd\\VRMViewMeister\\public\\static\\locales"
+    #"D:\\cygwin64\\home\\lumid\\prog\\js\\quasar\\umd\\VRMViewMeister",
+    "D:\\cygwin64\\home\\lumid\\prog\\js\\quasar\\umd\\VRMViewMeister\\src\\locales",
+    "D:\\cygwin64\\home\\lumid\\prog\\js\\quasar\\umd\\VRMViewMeister\\public\\static\\locales"
 ]
 
 #===============================================

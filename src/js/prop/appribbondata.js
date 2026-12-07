@@ -81,6 +81,10 @@ export class appDataRibbon {
                 isloop : false,
                 current : 1,
                 max : 60,
+                playrange : {
+                    begin: 1,
+                    end: 60
+                },
                 showdlg : false,
                 showtarget : "",
                 keylist : {
